@@ -1,0 +1,875 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    {% include "nav_bar.html" %}
+    <h1>HOME PAGE</h1>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DGLocker | Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(128,128,128,0.60),
+                rgba(35,35,35,0.95)
+            );
+
+            color: white;
+            overflow-x: hidden;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        /* ==================================================
+                        HERO SECTION
+        ================================================== */
+
+        .hero_section{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0 0;
+        }
+
+        .hero_bg_circle_1{
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(40,167,69,0.12);
+            border-radius: 50%;
+            top: 80px;
+            left: -120px;
+            filter: blur(20px);
+        }
+
+        .hero_bg_circle_2{
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: 20px;
+            right: -100px;
+            filter: blur(20px);
+        }
+
+        .hero_content{
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero_tag{
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 20px;
+
+            border-radius: 50px;
+
+            background:
+            rgba(255,255,255,0.06);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            color: #28a745;
+
+            font-weight: 600;
+
+            margin-bottom: 28px;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .hero_title{
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            color: #28a745;
+        }
+
+        .hero_title span{
+            color: #28a745;
+        }
+
+        .hero_text{
+            font-size: 1.18rem;
+            line-height: 1.9;
+            color: #d7d7d7;
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .hero_buttons{
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .hero_btn{
+            padding: 15px 34px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s ease;
+        }
+
+        .hero_btn:hover{
+            transform: translateY(-4px);
+        }
+
+        .hero_outline_btn{
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        .hero_outline_btn:hover{
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* HERO STATS */
+
+        .hero_stats{
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero_stats h2{
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #28a745;
+        }
+
+        .hero_stats p{
+            color: #d0d0d0;
+            margin-top: 5px;
+        }
+
+        /* RIGHT SIDE */
+
+        .hero_right{
+            position: relative;
+            height: 600px;
+        }
+
+        .main_glass_card{
+
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 420px;
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(255,255,255,0.10),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 30px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(18px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .locker_header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 30px;
+        }
+
+        .locker_title{
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .locker_badge{
+            padding: 8px 14px;
+            border-radius: 30px;
+            background: rgba(40,167,69,0.15);
+            color: #28a745;
+            font-size: 0.9rem;
+        }
+
+        .doc_card{
+
+            background:
+            rgba(255,255,255,0.06);
+
+            border-radius: 18px;
+
+            padding: 18px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 18px;
+
+            border:
+            1px solid rgba(255,255,255,0.05);
+        }
+
+        .doc_left{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .doc_icon{
+            width: 52px;
+            height: 52px;
+
+            border-radius: 14px;
+
+            background: rgba(40,167,69,0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc_icon i{
+            color: #28a745;
+            font-size: 1.4rem;
+        }
+
+        .doc_name{
+            font-weight: 600;
+        }
+
+        .doc_status{
+            color: #bcbcbc;
+            font-size: 0.9rem;
+        }
+
+        .doc_check{
+            color: #28a745;
+            font-size: 1.2rem;
+        }
+
+        /* FLOATING SMALL CARDS */
+
+        .floating_small{
+
+            position: absolute;
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(255,255,255,0.10),
+                rgba(255,255,255,0.04)
+            );
+
+            border-radius: 20px;
+
+            padding: 20px;
+
+            backdrop-filter: blur(12px);
+
+            border:
+            1px solid rgba(255,255,255,0.06);
+
+            box-shadow:
+            0 10px 25px rgba(0,0,0,0.25);
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating_small i{
+            color: #28a745;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .floating_small h6{
+            font-weight: 700;
+        }
+
+        .floating_small p{
+            color: #d2d2d2;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .float_1{
+            top: 70px;
+            left: 20px;
+        }
+
+        .float_2{
+            bottom: 70px;
+            right: 10px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform: translateY(0px);
+            }
+
+            50%{
+                transform: translateY(-10px);
+            }
+
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* ==================================================
+                        FEATURES
+        ================================================== */
+
+        .section_spacing{
+            padding: 50px 0;
+        }
+
+        .section_title{
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .section_subtitle{
+            max-width: 700px;
+            margin: auto;
+            color: #d0d0d0;
+            line-height: 1.9;
+        }
+
+        .feature_box{
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(0,0,0,0.82),
+                rgba(0,0,0,0.55)
+            );
+
+            border-radius: 28px;
+
+            padding: 45px 35px;
+
+            transition: 0.3s ease;
+
+            height: 100%;
+        }
+
+        .feature_box:hover{
+            transform: translateY(-8px);
+        }
+
+        .feature_icon{
+
+            width: 75px;
+            height: 75px;
+
+            border-radius: 18px;
+
+            background:
+            rgba(40,167,69,0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 25px;
+        }
+
+        .feature_icon i{
+            font-size: 2rem;
+            color: #28a745;
+        }
+
+        .feature_box h4{
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .feature_box p{
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        /* ==================================================
+                        CTA
+        ================================================== */
+
+        .cta_box{
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(0,0,0,0.88),
+                rgba(0,0,0,0.60)
+            );
+
+            border-radius: 35px;
+
+            padding: 70px 40px;
+
+            text-align: center;
+        }
+
+        .cta_box h2{
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta_box p{
+            max-width: 700px;
+            margin: auto;
+            color: #d0d0d0;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        /* ==================================================
+                        RESPONSIVE
+        ================================================== */
+
+        @media(max-width: 1200px){
+
+            .hero_title{
+                font-size: 4rem;
+            }
+
+            .main_glass_card{
+                width: 380px;
+            }
+        }
+
+        @media(max-width: 992px){
+
+            .hero_title{
+                font-size: 3.2rem;
+            }
+
+            .hero_right{
+                margin-top: 80px;
+                height: auto;
+            }
+
+            .main_glass_card{
+                position: relative;
+                transform: none;
+                left: auto;
+                top: auto;
+                width: 100%;
+            }
+
+            .floating_small{
+                display: none;
+            }
+        }
+
+        @media(max-width: 768px){
+
+            .hero_title{
+                font-size: 2.5rem;
+            }
+
+            .section_title{
+                font-size: 2.2rem;
+            }
+
+            .cta_box h2{
+                font-size: 2rem;
+            }
+
+            .hero_stats{
+                gap: 30px;
+            }
+        }
+
+        .hero_section_bg_color{
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6));
+            border-radius: 28px;
+            padding: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    {% include "nav_bar.html" %}
+
+    <!-- ==================================================
+                        HERO SECTION
+    ================================================== -->
+
+    <section class="hero_section">
+
+        <div class="container">
+
+            <div class="row align-items-center hero_section_bg_color">
+
+                <!-- LEFT SIDE -->
+
+                <div class="col-lg-6">
+
+                    <div class="hero_content">
+
+                        <div class="hero_tag">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            Secure Digital Locker Platform
+                        </div>
+
+                        <h1 class="hero_title">
+                            One Place For All Your
+                            <span>Important Documents</span>
+                        </h1>
+
+                        <p class="hero_text">
+                            DGLocker gives you a secure and modern way
+                            to store, organize, and access your files
+                            anytime from anywhere with complete privacy
+                            and reliability.
+                        </p>
+
+                        <div class="hero_buttons">
+
+                            <a href="/register"
+                               class="btn btn-success hero_btn">
+                                Get Started
+                            </a>
+
+                            <a href="/about"
+                               class="btn hero_outline_btn hero_btn">
+                                Learn More
+                            </a>
+
+                        </div>
+
+                        <div class="hero_stats">
+
+                            <div>
+                                <h2>10K+</h2>
+                                <p>Trusted Users</p>
+                            </div>
+
+                            <div>
+                                <h2>1M+</h2>
+                                <p>Files Secured</p>
+                            </div>
+
+                            <div>
+                                <h2>99.9%</h2>
+                                <p>System Uptime</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="col-lg-6">
+
+                    <div class="hero_right">
+
+                        <!-- FLOATING CARD -->
+
+                        <!-- <div class="floating_small float_1">
+
+                            <i class="bi bi-fingerprint"></i>
+
+                            <h6>Protected Access</h6>
+
+                            <p>Advanced security authentication.</p>
+
+                        </div> -->
+
+                        <!-- MAIN CARD -->
+
+                        <div class="main_glass_card">
+
+                            <div class="locker_header">
+
+                                <div class="locker_title" style="color: #28a745;">
+                                    My Secure Locker
+                                </div>
+
+                                <div class="locker_badge">
+                                    Encrypted
+                                </div>
+
+                            </div>
+
+                            <div class="doc_card">
+
+                                <div class="doc_left">
+
+                                    <div class="doc_icon">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </div>
+
+                                    <div>
+                                        <div class="doc_name" style="color: #28a745;">
+                                            Aadhaar Card
+                                        </div>
+
+                                        <div class="doc_status">
+                                            Verified Document
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="doc_check">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+
+                            </div>
+
+                            <div class="doc_card">
+
+                                <div class="doc_left">
+
+                                    <div class="doc_icon">
+                                        <i class="bi bi-file-earmark-medical"></i>
+                                    </div>
+
+                                    <div>
+                                        <div class="doc_name" style="color: #28a745;">
+                                            Medical Report
+                                        </div>
+
+                                        <div class="doc_status">
+                                            Securely Stored
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="doc_check">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+
+                            </div>
+
+                            <div class="doc_card">
+
+                                <div class="doc_left">
+
+                                    <div class="doc_icon">
+                                        <i class="bi bi-file-earmark-lock"></i>
+                                    </div>
+
+                                    <div>
+                                        <div class="doc_name" style="color: #28a745;">
+                                            Legal Certificate
+                                        </div>
+
+                                        <div class="doc_status">
+                                            End-to-End Encrypted
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="doc_check">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FLOATING CARD -->
+
+                        <!-- <div class="floating_small float_2">
+
+                            <i class="bi bi-cloud-check-fill"></i>
+
+                            <h6>Cloud Synced</h6>
+
+                            <p>Access documents anywhere instantly.</p>
+
+                        </div> -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+                        FEATURES
+    ================================================== -->
+
+    <section class="section_spacing">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section_title">
+                    Powerful Features
+                </h2>
+
+                <p class="section_subtitle">
+                    Everything you need to securely manage your
+                    important digital documents in one place.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="feature_box">
+
+                        <div class="feature_icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <h4 style="color:#28a745;">Advanced Security</h4>
+
+                        <p>
+                            Your files remain protected using secure
+                            authentication and encrypted storage systems.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="feature_box">
+
+                        <div class="feature_icon">
+                            <i class="bi bi-folder2-open"></i>
+                        </div>
+
+                        <h4 style="color: #28a745;">Easy Organization</h4>
+
+                        <p>
+                            Upload and categorize documents efficiently
+                            with a simple and modern user interface.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="feature_box">
+
+                        <div class="feature_icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+
+                        <h4 style="color: #28a745;">Anytime Access</h4>
+
+                        <p>
+                            Open and manage your files anytime from
+                            desktop, mobile, or tablet devices.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+                        CTA SECTION
+    ================================================== -->
+
+    <section class="section_spacing pt-0">
+
+        <div class="container">
+
+            <div class="cta_box">
+
+                <h2 style="color: #28a745;">
+                    Secure Your Digital Life Today
+                </h2>
+
+                <p>
+                    Join thousands of users who trust DGLocker
+                    for storing their important files, records,
+                    certificates, and personal documents securely.
+                </p>
+
+                <a href="/signup"
+                   class="btn btn-success hero_btn">
+                    Create Free Account
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

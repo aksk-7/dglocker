@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nav_bar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .nav_bar_style{
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .navbar{
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar row justify-content-end gap-2 mx-2 nav_bar_style">
+        <div id="home_page" class="col-auto px-2 fs-5"><a href="{% url 'home' %}" class="text-decoration-none text-light">Home</a></div>
+        <div id="user_home_page" class="col-auto px-2 fs-5"><a href="{% url 'user_home' %}" class="text-decoration-none text-light">My Home</a></div>
+        <div id="dashboard" class="col-auto px-2 fs-5"><a href="{% url 'dashboard' %}" class="text-decoration-none text-light">Dashboard</a></div>
+        <div class="col-auto fs-5"><a href="{% url 'about_us' %}" class="text-decoration-none text-light">About Us</a></div>
+        <div class="col-auto px-2 fs-5"><a href="{% url 'contact_us' %}" class="text-decoration-none text-light">Contact Us</a></div>
+        <div id="div_login" class="col-auto px-2 fs-5"><a href="{% url 'login' %}" class="text-decoration-none text-light">Login</a></div>
+        <div id="div_signup" class="col-auto px-2 fs-5"><a href="{% url 'signup' %}" class="text-decoration-none text-light">Signup</a></div>
+        <div id="div_profile" class="col-auto px-2 fs-5"><a href="{% url 'my_profile' %}" class="text-decoration-none text-light">Profile</a></div>
+        <div id="div_logout" class="col-auto px-2 fs-5"><a onclick="logout()" style="cursor:pointer" class="text-decoration-none text-light">Logout</a></div>
+    </div>
+</body>
+<script>
+    window.onload = function (){
+        let div_login = document.getElementById("div_login");
+        let div_signup = document.getElementById("div_signup");
+        let home_page = document.getElementById("home_page");
+        let div_logout = document.getElementById("div_logout");
+        let div_profile = document.getElementById("div_profile");
+        let user_home_page = document.getElementById("user_home_page");
+        let dashboard = document.getElementById("dashboard");
+        
+        // Check specifically for UserData in localStorage
+        let userData = localStorage.getItem('UserData');
+        let isLoggedIn = userData !== null;
+        
+        if (!isLoggedIn){
+            div_logout.remove();
+            div_profile.remove();
+            user_home_page.remove();
+            dashboard.remove();
+        }else{
+            div_login.remove();
+            div_signup.remove();
+            home_page.remove();
+        }
+    }
+
+    function logout(){
+        localStorage.clear();
+        window.location.href = "/login/";
+    }
+</script>
+</html>
+

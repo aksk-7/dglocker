@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGLocker | Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background:
+            linear-gradient(
+                135deg,
+                rgb(113, 113, 113),
+                rgba(35,35,35,0.95)
+            );
+
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        .nav_bar_style{
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+        }
+
+        /* DASHBOARD SECTION */
+        .dashboard_section{
+            padding: 80px 0 60px;
+        }
+
+        .page_header{
+            margin-bottom: 40px;
+        }
+
+        .page_header h1{
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .page_header p{
+            color: #d0d0d0;
+            font-size: 1.1rem;
+        }
+
+        /* CATEGORIES GRID */
+        .categories_container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .category_card{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(16, 14, 14, 0.85),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 24px;
+
+            padding: 30px;
+
+            backdrop-filter: blur(15px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,0.25);
+
+            transition: 0.3s ease;
+
+            cursor: pointer;
+        }
+
+        .category_card:hover{
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+        }
+
+        /* COLOR VARIANTS */
+        .category_card.color-green:hover{
+            border-color: rgba(40,167,69,0.5);
+            box-shadow: 0 20px 45px rgba(40,167,69,0.25);
+        }
+
+        .category_card.color-blue:hover{
+            border-color: rgba(13,110,253,0.5);
+            box-shadow: 0 20px 45px rgba(13,110,253,0.25);
+        }
+
+        .category_card.color-purple:hover{
+            border-color: rgba(111,66,193,0.5);
+            box-shadow: 0 20px 45px rgba(111,66,193,0.25);
+        }
+
+        .category_card.color-orange:hover{
+            border-color: rgba(253,126,20,0.5);
+            box-shadow: 0 20px 45px rgba(253,126,20,0.25);
+        }
+
+        .category_card.color-red:hover{
+            border-color: rgba(220,53,69,0.5);
+            box-shadow: 0 20px 45px rgba(220,53,69,0.25);
+        }
+
+        .category_card.color-teal:hover{
+            border-color: rgba(32,201,151,0.5);
+            box-shadow: 0 20px 45px rgba(32,201,151,0.25);
+        }
+
+        .category_card.color-pink:hover{
+            border-color: rgba(214,51,132,0.5);
+            box-shadow: 0 20px 45px rgba(214,51,132,0.25);
+        }
+
+        .category_card.color-yellow:hover{
+            border-color: rgba(255,193,7,0.5);
+            box-shadow: 0 20px 45px rgba(255,193,7,0.25);
+        }
+
+        .category_icon{
+            width: 60px;
+            height: 60px;
+
+            border-radius: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s ease;
+        }
+
+        .category_card:hover .category_icon{
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .category_card.color-green .category_icon{
+            background: rgba(40,167,69,0.15);
+        }
+
+        .category_card.color-green .category_icon i{
+            color: #28a745;
+        }
+
+        .category_card.color-blue .category_icon{
+            background: rgba(13,110,253,0.15);
+        }
+
+        .category_card.color-blue .category_icon i{
+            color: #0d6efd;
+        }
+
+        .category_card.color-purple .category_icon{
+            background: rgba(111,66,193,0.15);
+        }
+
+        .category_card.color-purple .category_icon i{
+            color: #6f42c1;
+        }
+
+        .category_card.color-orange .category_icon{
+            background: rgba(253,126,20,0.15);
+        }
+
+        .category_card.color-orange .category_icon i{
+            color: #fd7e14;
+        }
+
+        .category_card.color-red .category_icon{
+            background: rgba(220,53,69,0.15);
+        }
+
+        .category_card.color-red .category_icon i{
+            color: #dc3545;
+        }
+
+        .category_card.color-teal .category_icon{
+            background: rgba(32,201,151,0.15);
+        }
+
+        .category_card.color-teal .category_icon i{
+            color: #20c997;
+        }
+
+        .category_card.color-pink .category_icon{
+            background: rgba(214,51,132,0.15);
+        }
+
+        .category_card.color-pink .category_icon i{
+            color: #d63384;
+        }
+
+        .category_card.color-yellow .category_icon{
+            background: rgba(255,193,7,0.15);
+        }
+
+        .category_card.color-yellow .category_icon i{
+            color: #ffc107;
+        }
+
+        .category_icon i{
+            font-size: 1.8rem;
+            transition: 0.3s ease;
+        }
+
+        .category_card h3{
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: 0.3s ease;
+        }
+
+        .category_card.color-green h3{
+            color: #28a745;
+        }
+
+        .category_card.color-blue h3{
+            color: #0d6efd;
+        }
+
+        .category_card.color-purple h3{
+            color: #6f42c1;
+        }
+
+        .category_card.color-orange h3{
+            color: #fd7e14;
+        }
+
+        .category_card.color-red h3{
+            color: #dc3545;
+        }
+
+        .category_card.color-teal h3{
+            color: #20c997;
+        }
+
+        .category_card.color-pink h3{
+            color: #d63384;
+        }
+
+        .category_card.color-yellow h3{
+            color: #ffc107;
+        }
+
+        .category_card:hover h3{
+            transform: translateX(5px);
+        }
+
+        .category_card p{
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .category_count{
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #bcbcbc;
+        }
+
+        /* EMPTY STATE */
+        .empty_state{
+            text-align: center;
+            padding: 60px 20px;
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(0,0,0,0.82),
+                rgba(0,0,0,0.55)
+            );
+
+            border-radius: 28px;
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+        }
+
+        .empty_state i{
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .empty_state h3{
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .empty_state p{
+            color: #bcbcbc;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-add-category{
+            padding: 15px 30px;
+
+            border-radius: 16px;
+
+            font-weight: 600;
+            font-size: 1rem;
+
+            background:
+            linear-gradient(
+                135deg,
+                #28a745,
+                #218838
+            );
+
+            border: none;
+            color: white;
+
+            transition: 0.3s ease;
+        }
+
+        .btn-add-category:hover{
+            background:
+            linear-gradient(
+                135deg,
+                #218838,
+                #1e7e34
+            );
+
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px){
+            .page_header h1{
+                font-size: 1.8rem;
+            }
+
+            .dashboard_section{
+                padding: 60px 0 40px;
+            }
+
+            .categories_container{
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .category_card{
+                padding: 25px;
+            }
+
+            .empty_state{
+                padding: 40px 20px;
+            }
+
+            .empty_state i{
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include "nav_bar.html" %}
+
+    <section class="dashboard_section">
+        <div class="container">
+            <!-- PAGE HEADER -->
+            <div class="page_header">
+                <h1><i class="bi bi-grid-3x3-gap me-3"></i>Document Categories</h1>
+                <p>Browse and manage your document categories</p>
+            </div>
+
+            <!-- CATEGORIES GRID -->
+            <div id="divs_for_document_categories" class="categories_container"></div>
+        </div>
+    </section>
+
+    <script>
+        function fetchAllDocumentCategories(){
+            fetch(`/fetch_all_document_categories/`,{
+                method: 'GET',
+                headers: {'Content-Type':'application/json',}
+            })
+            .then(res => res.json())
+            .then(document_name => {
+                let grid_data = document.getElementById('divs_for_document_categories');
+                
+                if(document_name.length === 0){
+                    grid_data.innerHTML = `
+                        <div class="empty_state" style="grid-column: 1 / -1;">
+                            <i class="bi bi-folder-x"></i>
+                            <h3>No Categories Found</h3>
+                            <p>You haven't created any document categories yet.</p>
+                            <button class="btn btn-add-category" onclick="showAddCategoryModal()">
+                                <i class="bi bi-plus-circle me-2"></i>Create First Category
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const colorClasses = ['color-green'];
+                const icons = ['bi-folder', 'bi-file-earmark', 'bi-archive', 'bi-journal', 'bi-book', 'bi-file-text', 'bi-collection', 'bi-folder2'];
+                
+                let html="";
+                document_name.forEach((doc, index) => {
+                    const colorClass = colorClasses[index % colorClasses.length];
+                    const iconClass = icons[index % icons.length];
+                    
+                    html+=`
+                        <div class="category_card ${colorClass}" onclick="gotoUploadFile('${doc.document_type}','${doc.document_key}')">
+                            <div class="category_icon">
+                                <i class="bi ${iconClass}"></i>
+                            </div>
+                            <h3>${doc.document_type}</h3>
+                            <p>Manage your ${doc.document_type.toLowerCase()} documents</p>
+                            <div class="category_count">
+                                <i class="bi bi-file-earmark me-2"></i>Category Key: ${doc.document_key || 'N/A'}
+                            </div>
+                        </div>
+                    `;
+                });
+                grid_data.innerHTML = html;
+            })
+            .catch(error => {
+                console.error("Error: ", error);
+                let grid_data = document.getElementById('divs_for_document_categories');
+                grid_data.innerHTML = `
+                    <div class="empty_state" style="grid-column: 1 / -1;">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <h3>Error Loading Categories</h3>
+                        <p>Failed to fetch document categories. Please try again.</p>
+                        <button class="btn btn-add-category" onclick="fetchAllDocumentCategories()">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Retry
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function gotoUploadFile(type,key){
+            localStorage.setItem('document_type', type);
+            localStorage.setItem('document_key', key);
+            window.location.href='/upload_file/';
+        }
+
+        function showAddCategoryModal(){
+            alert('Add Category modal - To be implemented');
+        }
+
+        fetchAllDocumentCategories();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGLocker | My Profile</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background:
+            linear-gradient(
+                135deg,
+                rgb(113, 113, 113),
+                rgba(35,35,35,0.95)
+            );
+
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        .nav_bar_style{
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+        }
+
+        /* PROFILE SECTION */
+        .profile_section{
+            padding: 80px 0 60px;
+        }
+
+        .page_header{
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page_header h1{
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .page_header p{
+            color: #d0d0d0;
+            font-size: 1.1rem;
+        }
+
+        .profile_container{
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* PROFILE CARD */
+        .profile_card{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(16, 14, 14, 0.85),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(15px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,0.25);
+
+            text-align: center;
+        }
+
+        .profile_picture_container{
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            margin: 0 auto 25px;
+
+            background:
+            rgba(40,167,69,0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            border:
+            3px solid rgba(40,167,69,0.3);
+        }
+
+        .profile_picture_container img{
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .profile_picture_container i{
+            font-size: 4rem;
+            color: #28a745;
+        }
+
+        .profile_name{
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d0d0d0;
+            margin-bottom: 5px;
+        }
+
+        .profile_email{
+            color: #bcbcbc;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .profile_stats{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+
+            padding-top: 20px;
+
+            border-top:
+            1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat_item{
+            text-align: center;
+        }
+
+        .stat_value{
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .stat_label{
+            color: #bcbcbc;
+            font-size: 0.85rem;
+        }
+
+        /* PROFILE FORM */
+        .profile_form_card{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(16, 14, 14, 0.85),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(15px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .form_title{
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 30px;
+        }
+
+        .form_label{
+            color: #d0d0d0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form_input{
+            width: 100%;
+            padding: 14px 18px;
+
+            border-radius: 14px;
+
+            background:
+            rgba(255,255,255,0.06);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            color: #d0d0d0;
+
+            font-size: 1rem;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s ease;
+        }
+
+        .form_input:focus{
+            outline: none;
+
+            border-color: #28a745;
+
+            background:
+            rgba(255,255,255,0.08);
+        }
+
+        .form_input:disabled{
+            background:
+            rgba(255,255,255,0.03);
+
+            cursor: not-allowed;
+
+            color: #888;
+        }
+
+        .form_input::placeholder{
+            color: #888;
+        }
+
+        .form_input[type="file"]{
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .btn-update{
+            width: 100%;
+            padding: 16px;
+
+            border-radius: 16px;
+
+            font-weight: 700;
+            font-size: 1.1rem;
+
+            background:
+            linear-gradient(
+                135deg,
+                #28a745,
+                #218838
+            );
+
+            border: none;
+            color: white;
+
+            transition: 0.3s ease;
+        }
+
+        .btn-update:hover{
+            background:
+            linear-gradient(
+                135deg,
+                #218838,
+                #1e7e34
+            );
+
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-update:disabled{
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success_message{
+            background:
+            rgba(40,167,69,0.15);
+
+            border: 1px solid rgba(40,167,69,0.3);
+
+            color: #28a745;
+
+            padding: 15px 20px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            display: none;
+        }
+
+        .success_message.show{
+            display: block;
+        }
+
+        .error_message{
+            background:
+            rgba(220,53,69,0.15);
+
+            border: 1px solid rgba(220,53,69,0.3);
+
+            color: #dc3545;
+
+            padding: 15px 20px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            display: none;
+        }
+
+        .error_message.show{
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px){
+            .page_header h1{
+                font-size: 1.8rem;
+            }
+
+            .profile_section{
+                padding: 60px 0 40px;
+            }
+
+            .profile_container{
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .profile_card,
+            .profile_form_card{
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include "nav_bar.html" %}
+
+    <section class="profile_section">
+        <div class="container">
+            <!-- PAGE HEADER -->
+            <div class="page_header">
+                <h1><i class="bi bi-person-circle me-3"></i>My Profile</h1>
+                <p>View and manage your account information</p>
+            </div>
+
+            <!-- PROFILE CONTAINER -->
+            <div class="profile_container">
+                <!-- PROFILE CARD -->
+                <div class="profile_card">
+                    <div class="profile_picture_container" id="profile_picture">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <h3 class="profile_name" id="display_name">Loading...</h3>
+                    <p class="profile_email" id="display_email">Loading...</p>
+                    
+                    <div class="profile_stats">
+                        <div class="stat_item">
+                            <div class="stat_value" id="doc_count">0</div>
+                            <div class="stat_label">Documents</div>
+                        </div>
+                        <div class="stat_item">
+                            <div class="stat_value" id="category_count">0</div>
+                            <div class="stat_label">Categories</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE FORM -->
+                <div class="profile_form_card">
+                    <h3 class="form_title">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                    </h3>
+
+                    <div id="success_message" class="success_message"></div>
+                    <div id="error_message" class="error_message"></div>
+
+                    <form onsubmit="event.preventDefault()" id="profile_form">
+                        <label for="email" class="form_label">Email Address (Cannot be changed)</label>
+                        <input type="email" id="email" class="form_input" disabled>
+
+                        <label for="name" class="form_label">Full Name</label>
+                        <input type="text" id="name" class="form_input" placeholder="Enter your full name" required>
+
+                        <label for="phone_number" class="form_label">Phone Number</label>
+                        <input type="tel" id="phone_number" class="form_input" placeholder="Enter your phone number" required>
+
+                        <label for="dob" class="form_label">Date of Birth</label>
+                        <input type="date" id="dob" class="form_input" required>
+
+                        <label for="address" class="form_label">Address</label>
+                        <input type="text" id="address" class="form_input" placeholder="Enter your address" required>
+
+                        <label for="profile_pic" class="form_label">Profile Picture (Optional)</label>
+                        <input type="file" id="profile_pic" class="form_input" accept="image/*">
+
+                        <button type="submit" onclick="updateProfile()" class="btn btn-update">
+                            <i class="bi bi-check-circle me-2"></i>Update Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let userEmail = null;
+
+        // Get user data from localStorage
+        function getUserData(){
+            const userData = JSON.parse(localStorage.getItem('UserData'));
+            if(userData && userData.email){
+                userEmail = userData.email;
+                fetchUserProfile();
+            } else {
+                window.location.href = '/login/';
+            }
+        }
+
+        // Fetch user profile
+        function fetchUserProfile(){
+            fetch('/get_user_record_detail/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: userEmail
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                displayProfile(data);
+                populateForm(data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError('Failed to load profile. Please try again.');
+            });
+        }
+
+        // Display profile in card
+        function displayProfile(user){
+            document.getElementById('display_name').textContent = user.name || 'N/A';
+            document.getElementById('display_email').textContent = user.email || 'N/A';
+
+            // Display profile picture
+            const profilePicture = document.getElementById('profile_picture');
+            if(user.profile_pic){
+                // Ensure the path starts with /media/ if it doesn't already
+                let picPath = user.profile_pic;
+                if(!picPath.startsWith('/media/') && !picPath.startsWith('http')){
+                    picPath = '/media/' + picPath;
+                }
+                profilePicture.innerHTML = `<img src="${picPath}" alt="Profile Picture" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'bi bi-person\\'></i>';">`;
+            }
+
+            // Fetch document count
+            fetchDocumentCount();
+            fetchCategoryCount();
+        }
+
+        // Populate form with user data
+        function populateForm(user){
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('phone_number').value = user.phone_number || '';
+            document.getElementById('dob').value = user.dob || '';
+            document.getElementById('address').value = user.address || '';
+        }
+
+        // Fetch document count
+        function fetchDocumentCount(){
+            fetch('/api/count_total_documents/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    user_email: userEmail
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('doc_count').textContent = data.total_documents || 0;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('doc_count').textContent = '0';
+            });
+        }
+
+        // Fetch category count
+        function fetchCategoryCount(){
+            fetch('/fetch_all_document_categories/', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                const count = Array.isArray(data) ? data.length : 0;
+                document.getElementById('category_count').textContent = count;
+            })
+            .catch(error => {
+                document.getElementById('category_count').textContent = '0';
+            });
+        }
+
+        // Update profile
+        function updateProfile(){
+            const successMessage = document.getElementById('success_message');
+            const errorMessage = document.getElementById('error_message');
+            
+            successMessage.classList.remove('show');
+            errorMessage.classList.remove('show');
+            successMessage.textContent = '';
+            errorMessage.textContent = '';
+
+            // Validate form
+            const name = document.getElementById('name').value.trim();
+            const phone_number = document.getElementById('phone_number').value.trim();
+            const dob = document.getElementById('dob').value;
+            const address = document.getElementById('address').value.trim();
+
+            if(!name || !phone_number || !dob || !address){
+                errorMessage.textContent = 'Please fill in all required fields.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            // Validate phone number length
+            if(phone_number.length > 15){
+                errorMessage.textContent = 'Phone number must not exceed 15 characters.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            if(!confirm("Are you sure you want to update your profile?")){
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('email', userEmail);
+            formData.append('name', name);
+            formData.append('phone_number', phone_number);
+            formData.append('dob', dob);
+            formData.append('address', address);
+
+            const profilePicInput = document.getElementById('profile_pic');
+            if(profilePicInput.files.length > 0){
+                formData.append('profile_pic', profilePicInput.files[0]);
+            }
+
+            const btnUpdate = document.querySelector('.btn-update');
+            btnUpdate.disabled = true;
+            btnUpdate.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Updating...';
+
+            fetch('/api/update_user_profile/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.message){
+                    successMessage.textContent = data.message;
+                    successMessage.classList.add('show');
+                    // Refresh profile data
+                    fetchUserProfile();
+                    // Clear profile picture input
+                    profilePicInput.value = '';
+                } else if(data.error){
+                    errorMessage.textContent = data.error;
+                    errorMessage.classList.add('show');
+                }
+                btnUpdate.disabled = false;
+                btnUpdate.innerHTML = '<i class="bi bi-check-circle me-2"></i>Update Profile';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorMessage.textContent = 'Failed to update profile. Please try again.';
+                errorMessage.classList.add('show');
+                btnUpdate.disabled = false;
+                btnUpdate.innerHTML = '<i class="bi bi-check-circle me-2"></i>Update Profile';
+            });
+        }
+
+        function showError(message){
+            const errorMessage = document.getElementById('error_message');
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+
+        // Load user data on page load
+        getUserData();
+    </script>
+</body>
+</html>

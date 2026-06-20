@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+        .about_page_body{
+            background: linear-gradient(135deg, rgba(128, 128, 128, 0.669), rgba(64, 64, 64, 0.8));
+            /* min-height: 100vh; */
+        }
+        .about_section{
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6));
+            border-radius: 20px;
+            padding: 50px, 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            color: white;
+            margin-bottom: 30px;
+            /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
+        }
+        .feature_icon{
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .stats_card{
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        .about_container{
+            padding: 100px 0;
+        }
+        .about_title{
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .about_subtitle{
+            font-size: 1.3rem;
+            color: #28a745;
+        }
+        .para{
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+        .stats_num{
+            font-size: 2.5rem;
+            color: #28a745;
+        }
+        .stats_label{
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body class="about_page_body">
+    {% include "nav_bar.html" %}
+    <div class="container about_container">
+        <!-- About Top Section -->
+        <div class="about_section p-5">
+            <div class="text-center">
+                <i class="bi bi-building feature_icon"></i>
+                <h1 class="about_title fw-bold">About DGLocker</h1>
+                <p class="about_subtitle">Your Trusted Digital Document Security Partner</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <p class="para text-center">DGLocker is a cutting-edge digital document management platform designed to provide secure, accessible, and organized storage solutions for individuals and businesses. Founded with the mission to revolutionize how people manage their important documents, we combine advanced security technology with user-friendly design.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Mission & Vision -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="about_section p-5">
+                    <div class="text-center">
+                        <i class="bi bi-bullseye feature_icon"></i>
+                        <h3 class="mb-3">Our Mission</h3>
+                        <p>To provide secure, reliable, and accessible digital document storage solutions that empower individuals and organizations to protect their most valuable information while maintaining complete control and privacy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="about_section p-5">
+                    <div class="text-center">
+                        <i class="bi bi-eye feature_icon"></i>
+                        <h3 class="mb-3">Our Vision</h3>
+                        <p>To become the world's most trusted digital locker platform, setting the standard for security, innovation, and user experience in document management solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Our Impact Section -->
+        <div class="about_section p-5">
+            <h2 class="text-center mb-4">Our Impact</h2>
+            <div class="row">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stats_card">
+                        <div class="stats_num fw-bold">10K+</div>
+                        <div class="stats_label">Active Users</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stats_card">
+                        <div class="stats_num fw-bold">1M+</div>
+                        <div class="stats_label">Documents Secured</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stats_card">
+                        <div class="stats_num fw-bold">99.9%</div>
+                        <div class="stats_label">Uptime</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stats_card">
+                        <div class="stats_num fw-bold">24/7</div>
+                        <div class="stats_label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Values Section -->
+        <div class="about_section p-5">
+            <h2 class="text-center mb-4">Our Core Values</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="bi bi-shield-check feature_icon"></i>
+                        <h4 class="mb-3">Security First</h4>
+                        <p>We prioritize the security and privacy of your documents above everything else.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="bi bi-lightning feature_icon"></i>
+                        <h4 class="mb-3">Innovation</h4>
+                        <p>Continuously improving our technology to provide the best user experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <i class="bi bi-heart feature_icon"></i>
+                        <h4 class="mb-3">User-Centric</h4>
+                        <p>Designing solutions that meet the real needs of our users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

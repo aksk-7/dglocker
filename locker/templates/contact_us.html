@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGLocker | Contact Us</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background:
+            linear-gradient(
+                135deg,
+                rgb(113, 113, 113),
+                rgba(35,35,35,0.95)
+            );
+
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        .nav_bar_style{
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+        }
+
+        /* CONTACT SECTION */
+        .contact_section{
+            padding: 80px 0 60px;
+        }
+
+        .page_header{
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page_header h1{
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .page_header p{
+            color: #d0d0d0;
+            font-size: 1.1rem;
+        }
+
+        .contact_container{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* CONTACT INFO CARD */
+        .contact_info_card{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(16, 14, 14, 0.85),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(15px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .contact_info_title{
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 25px;
+        }
+
+        .contact_info_item{
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .contact_info_icon{
+            width: 45px;
+            height: 45px;
+
+            border-radius: 12px;
+
+            background:
+            rgba(40,167,69,0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+        }
+
+        .contact_info_icon i{
+            color: #28a745;
+            font-size: 1.3rem;
+        }
+
+        .contact_info_text h4{
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d0d0d0;
+            margin-bottom: 5px;
+        }
+
+        .contact_info_text p{
+            color: #bcbcbc;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* CONTACT FORM */
+        .contact_form_card{
+            background:
+            linear-gradient(
+                135deg,
+                rgba(16, 14, 14, 0.85),
+                rgba(255,255,255,0.03)
+            );
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(15px);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .form_label{
+            color: #d0d0d0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form_input{
+            width: 100%;
+            padding: 14px 18px;
+
+            border-radius: 14px;
+
+            background:
+            rgba(255,255,255,0.06);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            color: #d0d0d0;
+
+            font-size: 1rem;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s ease;
+        }
+
+        .form_input:focus{
+            outline: none;
+
+            border-color: #28a745;
+
+            background:
+            rgba(255,255,255,0.08);
+        }
+
+        .form_input::placeholder{
+            color: #888;
+        }
+
+        .form_textarea{
+            width: 100%;
+            padding: 14px 18px;
+
+            border-radius: 14px;
+
+            background:
+            rgba(255,255,255,0.06);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            color: #d0d0d0;
+
+            font-size: 1rem;
+
+            margin-bottom: 20px;
+
+            transition: 0.3s ease;
+
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form_textarea:focus{
+            outline: none;
+
+            border-color: #28a745;
+
+            background:
+            rgba(255,255,255,0.08);
+        }
+
+        .form_textarea::placeholder{
+            color: #888;
+        }
+
+        .btn-submit{
+            width: 100%;
+            padding: 16px;
+
+            border-radius: 16px;
+
+            font-weight: 700;
+            font-size: 1.1rem;
+
+            background:
+            linear-gradient(
+                135deg,
+                #28a745,
+                #218838
+            );
+
+            border: none;
+            color: white;
+
+            transition: 0.3s ease;
+        }
+
+        .btn-submit:hover{
+            background:
+            linear-gradient(
+                135deg,
+                #218838,
+                #1e7e34
+            );
+
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-submit:disabled{
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success_message{
+            background:
+            rgba(40,167,69,0.15);
+
+            border: 1px solid rgba(40,167,69,0.3);
+
+            color: #28a745;
+
+            padding: 15px 20px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            display: none;
+        }
+
+        .success_message.show{
+            display: block;
+        }
+
+        .error_message{
+            background:
+            rgba(220,53,69,0.15);
+
+            border: 1px solid rgba(220,53,69,0.3);
+
+            color: #dc3545;
+
+            padding: 15px 20px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            display: none;
+        }
+
+        .error_message.show{
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px){
+            .page_header h1{
+                font-size: 1.8rem;
+            }
+
+            .contact_section{
+                padding: 60px 0 40px;
+            }
+
+            .contact_container{
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact_info_card,
+            .contact_form_card{
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include "nav_bar.html" %}
+
+    <section class="contact_section">
+        <div class="container">
+            <!-- PAGE HEADER -->
+            <div class="page_header">
+                <h1><i class="bi bi-envelope me-3"></i>Contact Us</h1>
+                <p>Got a question or feedback? We're here to help!</p>
+            </div>
+
+            <!-- CONTACT CONTAINER -->
+            <div class="contact_container">
+                <!-- CONTACT INFO -->
+                <div class="contact_info_card">
+                    <h3 class="contact_info_title">
+                        <i class="bi bi-info-circle me-2"></i>Contact Information
+                    </h3>
+
+                    <div class="contact_info_item">
+                        <div class="contact_info_icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="contact_info_text">
+                            <h4>Address</h4>
+                            <p>DGLocker Headquarters<br>Digital Document Solutions</p>
+                        </div>
+                    </div>
+
+                    <div class="contact_info_item">
+                        <div class="contact_info_icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="contact_info_text">
+                            <h4>Email</h4>
+                            <p>support@dglocker.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact_info_item">
+                        <div class="contact_info_icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div class="contact_info_text">
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+
+                    <div class="contact_info_item">
+                        <div class="contact_info_icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div class="contact_info_text">
+                            <h4>Working Hours</h4>
+                            <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact_form_card">
+                    <h3 class="contact_info_title">
+                        <i class="bi bi-send me-2"></i>Send us a Message
+                    </h3>
+
+                    <div id="success_message" class="success_message"></div>
+                    <div id="error_message" class="error_message"></div>
+
+                    <form onsubmit="event.preventDefault()" id="contact_form">
+                        <label for="name" class="form_label">Full Name</label>
+                        <input type="text" id="name" class="form_input" placeholder="Enter your full name" required>
+
+                        <label for="email" class="form_label">Email Address</label>
+                        <input type="email" id="email" class="form_input" placeholder="Enter your email" required>
+
+                        <label for="pincode" class="form_label">Pincode</label>
+                        <input type="text" id="pincode" class="form_input" placeholder="Enter your pincode (6 digits)" pattern="[0-9]{6}" maxlength="6" required>
+
+                        <label for="purpose" class="form_label">Message / Purpose</label>
+                        <textarea id="purpose" class="form_textarea" placeholder="Tell us how we can help you..." required></textarea>
+
+                        <button type="submit" onclick="contactUs()" class="btn btn-submit">
+                            <i class="bi bi-send-fill me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function contactUs(){
+            const successMessage = document.getElementById('success_message');
+            const errorMessage = document.getElementById('error_message');
+            
+            successMessage.classList.remove('show');
+            errorMessage.classList.remove('show');
+            successMessage.textContent = '';
+            errorMessage.textContent = '';
+
+            // Validate form
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pincode = document.getElementById('pincode').value.trim();
+            const purpose = document.getElementById('purpose').value.trim();
+
+            if(!name || !email || !pincode || !purpose){
+                errorMessage.textContent = 'Please fill in all fields.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            // Validate pincode
+            if(pincode.length !== 6 || !/^\d{6}$/.test(pincode)){
+                errorMessage.textContent = 'Please enter a valid 6-digit pincode.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            const data = {
+                name: name,
+                email: email,
+                pincode: pincode,
+                purpose: purpose
+            };
+
+            const btnSubmit = document.querySelector('.btn-submit');
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Sending...';
+
+            fetch(`/contact_us_create_user/`,{
+                method: 'POST',
+                headers: {'Content-Type':'application/json',},
+                body: JSON.stringify(data)
+            })
+            .then(res =>{
+                if(!res.ok){
+                    throw new Error("Failed to submit. Please try again.");
+                }
+                return res.json();
+            })
+            .then(data => {
+                successMessage.textContent = data.message || "Message sent successfully!";
+                successMessage.classList.add('show');
+                document.getElementById("contact_form").reset();
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<i class="bi bi-send-fill me-2"></i>Send Message';
+            })
+            .catch(error => {
+                errorMessage.textContent = error.message;
+                errorMessage.classList.add('show');
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<i class="bi bi-send-fill me-2"></i>Send Message';
+            });
+        }
+    </script>
+</body>
+</html>
+
+
